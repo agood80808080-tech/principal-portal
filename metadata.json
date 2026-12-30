@@ -1,0 +1,6 @@
+{
+  "name": "بوابة ملفات مدير المدرسة - 1448هـ",
+  "description": "المنصة الإلكترونية الشاملة لإدارة الملفات والتقارير المدرسية لمدارس ابن رشد ومدارس شروق المعرفة النموذجية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
