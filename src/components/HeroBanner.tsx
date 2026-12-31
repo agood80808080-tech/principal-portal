@@ -1,5 +1,4 @@
 import React from 'react';
-import { SlidersHorizontal, Check } from 'lucide-react';
 import { SPECTRUM_COLORS } from '../data/defaultPortalData';
 
 const BUILDING_PHOTO = '/assets/aistudio/_____________9e0831c4.jpg';
@@ -11,15 +10,9 @@ const SHROOQ_LOGO = '/assets/aistudio/________________7133da1e.png';
 
 interface HeroBannerProps {
   academicYear: string;
-  editMode: boolean;
-  onToggleEditMode: () => void;
 }
 
-export const HeroBanner: React.FC<HeroBannerProps> = ({
-  academicYear,
-  editMode,
-  onToggleEditMode,
-}) => {
+export const HeroBanner: React.FC<HeroBannerProps> = ({ academicYear }) => {
   return (
     <header
       className="relative overflow-hidden bg-[#193242]"
@@ -41,7 +34,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               'linear-gradient(270deg, rgba(16, 42, 54, 0.92) 0%, rgba(19, 49, 63, 0.78) 36%, rgba(22, 60, 72, 0.42) 66%, rgba(16, 42, 54, 0.30) 100%)',
           }}
         />
-        {/* Soft Top Edge Scrim so Integrated Logos & Edit Button Sit Cleanly */}
+        {/* Soft Top Edge Scrim so Integrated Logos Sit Cleanly */}
         <div
           className="absolute inset-x-0 top-0 h-28"
           style={{
@@ -61,8 +54,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
       {/* Unified Header Content Container */}
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-12 sm:pt-6 sm:pb-16 lg:pb-18">
-        {/* Integrated Top Row inside Same Header: All 3 Official Logos + Edit Mode Button */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-8 sm:pb-10 lg:pb-12">
+        {/* Integrated Top Row inside Same Header: All 3 Official Logos */}
+        <div className="flex items-center justify-center sm:justify-start pb-8 sm:pb-10 lg:pb-12">
           {/* Frosted Integrated Logos Capsule (ETEC + Ibn Roshd + Shrooq Al Marefah) */}
           <div className="inline-flex items-center justify-around sm:justify-start gap-5 sm:gap-8 bg-white/94 backdrop-blur-md border border-white/80 rounded-2xl px-5 sm:px-8 py-3.5 sm:py-4 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.35)] overflow-x-auto max-w-full">
             <img
@@ -95,33 +88,6 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               referrerPolicy="no-referrer"
               className="h-14 sm:h-[68px] lg:h-[74px] w-auto object-contain select-none shrink-0 mix-blend-multiply"
             />
-          </div>
-
-          {/* Primary Action: Edit Mode / Link Management integrated cleanly */}
-          <div className="flex items-center shrink-0 self-end md:self-auto">
-            <button
-              type="button"
-              onClick={onToggleEditMode}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-heading font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#193242] shadow-md ${
-                editMode
-                  ? 'bg-[#26A99A] border-[#5EEAD4]/50 text-white hover:bg-[#1E8E81]'
-                  : 'bg-[#193242]/70 backdrop-blur-md border-white/35 text-white hover:bg-white hover:text-[#193242]'
-              }`}
-              aria-pressed={editMode}
-            >
-              {editMode ? (
-                <>
-                  <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} />
-                  <span>إنهاء التعديل</span>
-                </>
-              ) : (
-                <>
-                  <SlidersHorizontal className="w-4 h-4 shrink-0" strokeWidth={2.2} />
-                  <span className="hidden sm:inline">وضع التعديل / إدارة الروابط</span>
-                  <span className="sm:hidden">إدارة الروابط</span>
-                </>
-              )}
-            </button>
           </div>
         </div>
 

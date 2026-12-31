@@ -11,6 +11,7 @@ import {
   Award,
   Database,
   BookOpen,
+  BarChart3,
 } from 'lucide-react';
 import { IconKey } from '../types/portal';
 
@@ -58,6 +59,8 @@ export const PortalCardIcon: React.FC<PortalIconProps> = ({
       return <Database {...props} />;
     case 'book-open':
       return <BookOpen {...props} />;
+    case 'bar-chart':
+      return <BarChart3 {...props} />;
     default:
       return <BookOpen {...props} />;
   }

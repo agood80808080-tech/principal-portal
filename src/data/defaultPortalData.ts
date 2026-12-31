@@ -1,8 +1,12 @@
-import { PortalCardItem, PortalConfig, PortalStats } from '../types/portal';
+import { PortalCardItem, PortalStats } from '../types/portal';
 
-export const STORAGE_KEY = 'principal_portal_1448_config_v2';
-const LEGACY_STORAGE_KEY = 'principal_portal_1448_config_v1';
-
+/**
+ * =====================================================================
+ * إعدادات البوابة وإحصائيات المدرسة (تُحدّث مباشرة من هذا الملف)
+ * =====================================================================
+ * لتحديث أي رابط، ضع الرابط داخل خاصية `url` لكل بطاقة أدناه
+ * (مثال: url: 'https://drive.google.com/...' ).
+ */
 export const DEFAULT_STATS: PortalStats = {
   completionRate: 94,
   teachersCount: 25,
@@ -29,6 +33,10 @@ export const CATEGORY_OPTIONS = [
   { id: 'reports', label: 'التقارير والسجلات' },
 ] as const;
 
+/**
+ * قائمة البطاقات الـ 11 وروابطها المباشرة:
+ * عدّل قيمة `url` لأي بطاقة أو زر فرعي ليتم فتحها مباشرة في نافذة جديدة.
+ */
 export const DEFAULT_CARDS: PortalCardItem[] = [
   {
     id: 'committees',
@@ -42,7 +50,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorDark: '#5A36AC',
     colorSoft: '#F3EEFC',
     actionLabel: 'فتح الملف',
-    url: '',
+    url: '/assets/aistudio/_______________2___1__296a718c.pdf',
     bentoSpan: 'third',
   },
   {
@@ -58,7 +66,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorSoft: '#E6F5F3',
     badge: 'معتمد',
     actionLabel: 'فتح الملف',
-    url: '',
+    url: '/assets/aistudio/_______________-_1448__1__530b47f8.pdf',
     bentoSpan: 'third',
   },
   {
@@ -74,8 +82,21 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorSoft: '#FEF4E6',
     url: '',
     subActions: [
-      { id: 'assignments-1', label: 'التكاليف (5)', url: '' },
-      { id: 'assignments-2', label: 'تكاليف ٢ (6)', url: '' },
+      {
+        id: 'assignments-1',
+        label: 'التكاليف (5)',
+        url: '/assets/aistudio/__________5__33555fbd.pdf',
+      },
+      {
+        id: 'assignments-2',
+        label: 'تكاليف ٢ (6)',
+        url: '/assets/aistudio/__________6__71b6c7d2.pdf',
+      },
+      {
+        id: 'assignments-3',
+        label: 'التكليفات المدرسية',
+        url: '/assets/aistudio/___________________4d2fc72d.pdf',
+      },
     ],
     bentoSpan: 'third',
   },
@@ -92,7 +113,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorSoft: '#E8F6FC',
     badge: 'نظام نور',
     actionLabel: 'فتح الملف',
-    url: '',
+    url: 'https://drive.google.com/drive/folders/1KoXqBwTjlkg-5t2Apzimy_C2iiQ9ZGAE?usp=drive_link',
     bentoSpan: 'third',
   },
   {
@@ -107,7 +128,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorDark: '#0F766B',
     colorSoft: '#E7F6F4',
     actionLabel: 'فتح الصورة',
-    url: '',
+    url: '/assets/aistudio/_______________________ee35cf92.jpeg',
     bentoSpan: 'third',
   },
   {
@@ -123,7 +144,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorSoft: '#FEF5E6',
     actionLabel: 'فتح الملف',
     progress: 94,
-    url: '',
+    url: '/assets/aistudio/______________________________1__745698e4.pdf',
     bentoSpan: 'third',
   },
   {
@@ -139,7 +160,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorSoft: '#F1ECFC',
     badge: 'نظام نور',
     actionLabel: 'فتح الملف',
-    url: '',
+    url: 'https://drive.google.com/drive/folders/1eLoiXv0BZhUV9-6e37pGi0BtQ-i6LA6V?usp=drive_link',
     bentoSpan: 'third',
   },
   {
@@ -154,7 +175,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorDark: '#096860',
     colorSoft: '#E6F5F3',
     actionLabel: 'فتح الملف',
-    url: '',
+    url: '', // ضع رابط ملف الزيارات الصفية هنا
     bentoSpan: 'third',
   },
   {
@@ -169,7 +190,7 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorDark: '#0E7167',
     colorSoft: '#E7F6F4',
     actionLabel: 'فتح الملف',
-    url: '',
+    url: '/assets/aistudio/__________________1448_ff2c4628.pdf',
     bentoSpan: 'third',
   },
   {
@@ -184,8 +205,8 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorDark: '#086A95',
     colorSoft: '#E7F5FB',
     actionLabel: 'فتح الملف',
-    url: '',
-    bentoSpan: 'half',
+    url: '', // ضع رابط حصر بيانات منسوبي المدرسة هنا
+    bentoSpan: 'third',
   },
   {
     id: 'meetings-log',
@@ -199,114 +220,25 @@ export const DEFAULT_CARDS: PortalCardItem[] = [
     colorDark: '#B51D46',
     colorSoft: '#FDECF1',
     actionLabel: 'فتح الملف',
-    url: '',
-    bentoSpan: 'half',
+    url: 'https://drive.google.com/drive/folders/1Jyv6cj4AUUfDyUiBZn6cHNoHoETQIg-J?usp=drive_link',
+    bentoSpan: 'third',
+  },
+  {
+    id: 'swot-analysis',
+    order: 12,
+    title: 'تحليل سوات',
+    description: 'تحليل (SWOT) للعام الدراسي 1448هـ',
+    category: 'planning',
+    categoryLabel: 'التخطيط والمتابعة',
+    iconKey: 'bar-chart',
+    color: '#5B6FD6',
+    colorDark: '#3F51B5',
+    colorSoft: '#EEF0FC',
+    actionLabel: 'فتح الملف',
+    url: '/assets/aistudio/___________28c8de3f.pdf',
+    bentoSpan: 'third',
   },
 ];
-
-export function createDefaultConfig(): PortalConfig {
-  return {
-    version: 1,
-    updatedAt: new Date().toISOString(),
-    stats: { ...DEFAULT_STATS },
-    cards: DEFAULT_CARDS.map((card) => ({
-      ...card,
-      subActions: card.subActions?.map((sa) => ({ ...sa })),
-    })),
-  };
-}
-
-export function loadPortalConfig(): PortalConfig {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const legacyRaw = !raw ? localStorage.getItem(LEGACY_STORAGE_KEY) : null;
-    const sourceRaw = raw || legacyRaw;
-    if (!sourceRaw) return createDefaultConfig();
-    const parsed = JSON.parse(sourceRaw) as Partial<PortalConfig>;
-    if (!parsed || !Array.isArray(parsed.cards)) {
-      return createDefaultConfig();
-    }
-
-    const defaults = createDefaultConfig();
-    const mergedCards = defaults.cards.map((defaultCard) => {
-      const saved = parsed.cards?.find((c) => c.id === defaultCard.id);
-      if (!saved) return defaultCard;
-
-      const mergedSubActions = defaultCard.subActions?.map((defSub) => {
-        const savedSub = saved.subActions?.find((s) => s.id === defSub.id);
-        return savedSub
-          ? {
-              ...defSub,
-              label: typeof savedSub.label === 'string' && savedSub.label.trim() ? savedSub.label : defSub.label,
-              url: typeof savedSub.url === 'string' ? savedSub.url : '',
-            }
-          : defSub;
-      });
-
-      return {
-        ...defaultCard,
-        title: typeof saved.title === 'string' && saved.title.trim() ? saved.title : defaultCard.title,
-        description:
-          typeof saved.description === 'string' && saved.description.trim()
-            ? saved.description
-            : defaultCard.description,
-        url: typeof saved.url === 'string' ? saved.url : '',
-        progress:
-          typeof saved.progress === 'number' && !Number.isNaN(saved.progress)
-            ? Math.min(100, Math.max(0, Math.round(saved.progress)))
-            : defaultCard.progress,
-        subActions: mergedSubActions,
-      };
-    });
-
-    const isMigratingFromV1 = Boolean(legacyRaw);
-    const stats: PortalStats = {
-      completionRate:
-        typeof parsed.stats?.completionRate === 'number' && !Number.isNaN(parsed.stats.completionRate)
-          ? Math.min(100, Math.max(0, Math.round(parsed.stats.completionRate)))
-          : defaults.stats.completionRate,
-      teachersCount:
-        !isMigratingFromV1 &&
-        typeof parsed.stats?.teachersCount === 'number' &&
-        !Number.isNaN(parsed.stats.teachersCount)
-          ? Math.max(0, Math.round(parsed.stats.teachersCount))
-          : defaults.stats.teachersCount,
-      adminsCount:
-        !isMigratingFromV1 &&
-        typeof parsed.stats?.adminsCount === 'number' &&
-        !Number.isNaN(parsed.stats.adminsCount)
-          ? Math.max(0, Math.round(parsed.stats.adminsCount))
-          : defaults.stats.adminsCount,
-      studentsCount:
-        !isMigratingFromV1 &&
-        typeof parsed.stats?.studentsCount === 'number' &&
-        !Number.isNaN(parsed.stats.studentsCount)
-          ? Math.max(0, Math.round(parsed.stats.studentsCount))
-          : defaults.stats.studentsCount,
-      academicYear:
-        typeof parsed.stats?.academicYear === 'string' && parsed.stats.academicYear.trim()
-          ? parsed.stats.academicYear
-          : defaults.stats.academicYear,
-    };
-
-    return {
-      version: 1,
-      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
-      stats,
-      cards: mergedCards,
-    };
-  } catch {
-    return createDefaultConfig();
-  }
-}
-
-export function savePortalConfig(config: PortalConfig): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-  } catch {
-    // Ignore storage quota errors gracefully
-  }
-}
 
 export function formatHijriDate(date: Date = new Date()): string {
   try {
@@ -321,24 +253,15 @@ export function formatHijriDate(date: Date = new Date()): string {
   }
 }
 
-export function isValidUrl(value: string): boolean {
-  const trimmed = value.trim();
-  if (!trimmed) return true;
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-    try {
-      new URL(trimmed);
-      return true;
-    } catch {
-      return false;
-    }
-  }
-  return false;
-}
-
 export function normalizeUrlForOpen(value: string): string {
   const trimmed = value.trim();
   if (!trimmed) return '';
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('./')
+  ) {
     return trimmed;
   }
   return `https://${trimmed}`;

@@ -11,7 +11,8 @@ export type IconKey =
   | 'eye'
   | 'sparkles'
   | 'database'
-  | 'book-open';
+  | 'book-open'
+  | 'bar-chart';
 
 export interface SubAction {
   id: string;

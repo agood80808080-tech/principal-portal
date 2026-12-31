@@ -1,19 +1,11 @@
 import React from 'react';
-import {
-  ArrowUpLeft,
-  Pencil,
-  Link2,
-  CheckCircle2,
-  AlertCircle,
-} from 'lucide-react';
+import { ArrowUpLeft } from 'lucide-react';
 import { PortalCardItem, SubAction } from '../types/portal';
 import { normalizeUrlForOpen } from '../data/defaultPortalData';
 import { PortalCardIcon } from './PortalIcons';
 
 interface PortalCardProps {
   card: PortalCardItem;
-  editMode: boolean;
-  onEditCard: (cardId: string) => void;
   onMissingLink: (card: PortalCardItem, subActionLabel?: string) => void;
 }
 
@@ -26,88 +18,27 @@ const SPAN_CLASSES: Record<PortalCardItem['bentoSpan'], string> = {
 
 export const PortalCard: React.FC<PortalCardProps> = ({
   card,
-  editMode,
-  onEditCard,
   onMissingLink,
 }) => {
   const hasSubActions = Boolean(card.subActions && card.subActions.length > 0);
-  const hasMainLink = Boolean(card.url.trim());
-  const linkedSubCount = card.subActions
-    ? card.subActions.filter((s) => s.url.trim()).length
-    : 0;
-  const isConfigured = hasSubActions
-    ? linkedSubCount === (card.subActions?.length ?? 0)
-    : hasMainLink;
-  const isPartiallyConfigured =
-    hasSubActions && linkedSubCount > 0 && linkedSubCount < (card.subActions?.length ?? 0);
+  const directUrl = !hasSubActions ? normalizeUrlForOpen(card.url) : '';
+  const firstLinkedSub = hasSubActions
+    ? card.subActions?.find((s) => s.url.trim())
+    : undefined;
+  const cardTargetUrl = hasSubActions
+    ? firstLinkedSub
+      ? normalizeUrlForOpen(firstLinkedSub.url)
+      : ''
+    : directUrl;
 
-  const openUrl = (rawUrl: string, subActionLabel?: string) => {
-    const trimmed = rawUrl.trim();
-    if (!trimmed) {
-      onMissingLink(card, subActionLabel);
-      return;
-    }
-    const targetUrl = normalizeUrlForOpen(trimmed);
-    const link = document.createElement('a');
-    link.href = targetUrl;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleCardSurfaceClick = () => {
-    if (editMode) {
-      onEditCard(card.id);
-      return;
-    }
-    if (hasSubActions) {
-      const firstLinked = card.subActions?.find((s) => s.url.trim());
-      if (firstLinked) {
-        openUrl(firstLinked.url, firstLinked.label);
-      } else {
-        onMissingLink(card, card.subActions?.[0]?.label);
-      }
-      return;
-    }
-    openUrl(card.url);
-  };
-
-  const handleSubActionClick = (e: React.MouseEvent, sub: SubAction) => {
+  const handleMissingClick = (e: React.MouseEvent, sub?: SubAction) => {
+    e.preventDefault();
     e.stopPropagation();
-    if (editMode) {
-      onEditCard(card.id);
-      return;
-    }
-    openUrl(sub.url, sub.label);
+    onMissingLink(card, sub?.label);
   };
 
-  const handleEditButtonClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onEditCard(card.id);
-  };
-
-  return (
-    <article
-      className={`${SPAN_CLASSES[card.bentoSpan]} group relative flex flex-col justify-between h-full min-h-[172px] rounded-2xl p-5 sm:p-6 overflow-hidden cursor-pointer select-none transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 ${
-        editMode ? 'ring-2 ring-dashed ring-white/75' : ''
-      }`}
-      style={{
-        background: `linear-gradient(135deg, ${card.color} 0%, ${card.colorDark} 100%)`,
-        boxShadow: `0 12px 26px -10px ${card.colorDark}99, inset 0 1px 0 rgba(255,255,255,0.22)`,
-      }}
-      onClick={handleCardSurfaceClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleCardSurfaceClick();
-        }
-      }}
-      aria-label={editMode ? `تعديل رابط ${card.title}` : card.title}
-    >
+  const cardInner = (
+    <>
       {/* Soft top-right luminous sheen */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -118,48 +49,12 @@ export const PortalCard: React.FC<PortalCardProps> = ({
         aria-hidden="true"
       />
 
-      {/* Top Row (if badge or editMode active) */}
-      {(card.badge || editMode) && (
+      {/* Optional Badge Row */}
+      {card.badge && (
         <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
-          <div>
-            {card.badge && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/22 backdrop-blur-sm border border-white/30 text-[11px] font-heading font-bold text-white whitespace-nowrap">
-                {card.badge}
-              </span>
-            )}
-          </div>
-
-          {editMode && (
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/95 whitespace-nowrap">
-                {isConfigured ? (
-                  <>
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>مفعّل</span>
-                  </>
-                ) : isPartiallyConfigured ? (
-                  <>
-                    <Link2 className="w-3.5 h-3.5" />
-                    <span>{linkedSubCount}/{card.subActions?.length}</span>
-                  </>
-                ) : (
-                  <>
-                    <AlertCircle className="w-3.5 h-3.5 text-white/80" />
-                    <span>غير مرتبط</span>
-                  </>
-                )}
-              </span>
-              <button
-                type="button"
-                onClick={handleEditButtonClick}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-[#1E3A4C] hover:bg-[#F1F5F9] text-[11px] font-heading font-bold shadow-sm transition-colors cursor-pointer"
-                aria-label={`تعديل ${card.title}`}
-              >
-                <Pencil className="w-3 h-3" />
-                <span>تعديل</span>
-              </button>
-            </div>
-          )}
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/22 backdrop-blur-sm border border-white/30 text-[11px] font-heading font-bold text-white whitespace-nowrap">
+            {card.badge}
+          </span>
         </div>
       )}
 
@@ -175,32 +70,15 @@ export const PortalCard: React.FC<PortalCardProps> = ({
             {card.description}
           </p>
 
-          {/* Subtle Action Link matching the screenshot style */}
+          {/* Action label */}
           {!hasSubActions && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleCardSurfaceClick();
-              }}
-              className="mt-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-heading font-bold text-white hover:text-white/85 self-start cursor-pointer transition-opacity whitespace-nowrap"
-            >
-              <span>
-                {editMode
-                  ? hasMainLink
-                    ? 'تعديل الرابط'
-                    : 'إضافة رابط'
-                  : card.actionLabel || 'فتح الملف'}
-              </span>
-              {editMode ? (
-                <Pencil className="w-3.5 h-3.5 shrink-0" />
-              ) : (
-                <ArrowUpLeft
-                  className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={2.5}
-                />
-              )}
-            </button>
+            <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-heading font-bold text-white group-hover:text-white/90 self-start transition-opacity whitespace-nowrap">
+              <span>{card.actionLabel || 'فتح الملف'}</span>
+              <ArrowUpLeft
+                className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={2.5}
+              />
+            </span>
           )}
         </div>
 
@@ -234,26 +112,112 @@ export const PortalCard: React.FC<PortalCardProps> = ({
         </div>
       )}
 
-      {/* Dual Translucent Sub-Action Buttons for Assignments Card */}
+      {/* Translucent Sub-Action Buttons for Assignments Card */}
       {hasSubActions && card.subActions && (
         <div className="relative z-10 mt-4 pt-3 border-t border-white/20 grid grid-cols-2 gap-2.5">
-          {card.subActions.map((sub) => (
-            <button
-              key={sub.id}
-              type="button"
-              onClick={(e) => handleSubActionClick(e, sub)}
-              className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/18 hover:bg-white/28 border border-white/30 backdrop-blur-sm text-xs sm:text-[13px] font-heading font-bold text-white transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <span className="tabular-nums truncate">{sub.label}</span>
-              {editMode ? (
-                <Pencil className="w-3.5 h-3.5 shrink-0" />
-              ) : (
+          {card.subActions.map((sub, idx) => {
+            const subUrl = normalizeUrlForOpen(sub.url);
+            const spanFull =
+              card.subActions!.length % 2 === 1 && idx === card.subActions!.length - 1;
+            const btnClass = `${
+              spanFull ? 'col-span-2' : ''
+            } inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/18 hover:bg-white/28 border border-white/30 backdrop-blur-sm text-xs sm:text-[13px] font-heading font-bold text-white transition-colors whitespace-nowrap`;
+
+            if (subUrl) {
+              return (
+                <a
+                  key={sub.id}
+                  href={subUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={btnClass}
+                >
+                  <span className="tabular-nums truncate">{sub.label}</span>
+                  <ArrowUpLeft className="w-4 h-4 shrink-0" strokeWidth={2.4} />
+                </a>
+              );
+            }
+            return (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={(e) => handleMissingClick(e, sub)}
+                className={`${btnClass} cursor-pointer`}
+              >
+                <span className="tabular-nums truncate">{sub.label}</span>
                 <ArrowUpLeft className="w-4 h-4 shrink-0" strokeWidth={2.4} />
-              )}
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       )}
+    </>
+  );
+
+  const commonClass = `${SPAN_CLASSES[card.bentoSpan]} group relative flex flex-col justify-between h-full min-h-[172px] rounded-2xl p-5 sm:p-6 overflow-hidden cursor-pointer select-none transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2`;
+  const commonStyle: React.CSSProperties = {
+    background: `linear-gradient(135deg, ${card.color} 0%, ${card.colorDark} 100%)`,
+    boxShadow: `0 12px 26px -10px ${card.colorDark}99, inset 0 1px 0 rgba(255,255,255,0.22)`,
+  };
+
+  if (!hasSubActions && cardTargetUrl) {
+    return (
+      <a
+        href={cardTargetUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={commonClass}
+        style={commonStyle}
+        aria-label={card.title}
+      >
+        {cardInner}
+      </a>
+    );
+  }
+
+  return (
+    <article
+      className={commonClass}
+      style={commonStyle}
+      onClick={(e) => {
+        if (!hasSubActions) {
+          handleMissingClick(e);
+        } else if (firstLinkedSub) {
+          const a = document.createElement('a');
+          a.href = normalizeUrlForOpen(firstLinkedSub.url);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } else {
+          handleMissingClick(e, card.subActions?.[0]);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!hasSubActions) {
+            onMissingLink(card);
+          } else if (firstLinkedSub) {
+            const a = document.createElement('a');
+            a.href = normalizeUrlForOpen(firstLinkedSub.url);
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          } else {
+            onMissingLink(card, card.subActions?.[0]?.label);
+          }
+        }
+      }}
+      aria-label={card.title}
+    >
+      {cardInner}
     </article>
   );
 };
